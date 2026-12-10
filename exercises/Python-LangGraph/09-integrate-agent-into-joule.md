@@ -174,6 +174,8 @@ The `agent-request` action in your Joule function doesn't call your CF app direc
 
 👉 Click **Save**.
 
+> ☝️ **After completing Exercise 10** (securing the agent with XSUAA), this destination will need to be updated to use `OAuth2ClientCredentials` authentication. Use the `url` (append `/oauth/token`), `clientid`, and `clientsecret` from the `investigator-key` XSUAA service key created in Exercise 10.
+
 > 💡 **How does Joule use this destination?**
 >
 > When Joule triggers an `agent-request`, it:
@@ -659,3 +661,5 @@ User sees investigation result in Joule chat
 - [A2A Protocol Specification](https://a2a-protocol.org/latest/)
 - [SAP BTP Destinations Documentation](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/create-http-destinations)
 - [Blog: Joule A2A — Connect Code-Based Agents into Joule](https://community.sap.com/t5/technology-blog-posts-by-sap/joule-a2a-connect-code-based-agents-into-joule/ba-p/14329279)
+
+[Next exercise](10-secure-the-agent.md)

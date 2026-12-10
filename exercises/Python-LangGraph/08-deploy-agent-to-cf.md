@@ -56,6 +56,7 @@ import os
 from a2a.server.agent_execution import AgentExecutor, RequestContext
 from a2a.server.apps.jsonrpc import A2AFastAPIApplication
 from a2a.server.events import EventQueue
+from fastapi.middleware.cors import CORSMiddleware
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import (
@@ -69,7 +70,6 @@ from a2a.types import (
     AgentCapabilities,
     AgentSkill,
 )
-from fastapi.middleware.cors import CORSMiddleware
 
 from investigator_graph import investigator_graph
 from payload import payload
@@ -262,31 +262,31 @@ if __name__ == "__main__":
 
 ```
 # A2A SDK with HTTP server support
-a2a-sdk[http-server]==0.3.25
+a2a-sdk[http-server]==0.3.26
 # ASGI server for running the FastAPI app
-uvicorn[standard]
+uvicorn[standard]==0.52.4
 # LangGraph multi-agent framework
-langgraph
+langgraph==1.1.10
 # LangGraph supervisor pattern
-langgraph-supervisor
+langgraph-supervisor==0.0.31
 # LangChain core (tools, messages)
-langchain-core
+langchain-core==1.8.5
 # LiteLLM integration for LangChain
-langchain-litellm
+langchain-litellm==0.12.0
 # LLM interaction with SAP Generative AI Hub
-litellm
+litellm==1.111.1
 # Environment configuration
-python-dotenv
+python-dotenv==1.2.4
 # Data validation
-pydantic
+pydantic==2.12.5
 # HTTP client
-httpx
+httpx==0.28.1
 # HTTP requests
-requests
+requests==2.34.2
 # SAP AI Core SDK for integration with SAP Generative AI Hub
 sap-ai-sdk-base==3.4.0
-sap-ai-sdk-core==3.3.0
-sap-ai-sdk-gen==6.7.0
+sap-ai-sdk-core==3.5.0
+sap-ai-sdk-gen==6.10.0
 ```
 
 ---
@@ -308,7 +308,7 @@ applications:
     disk_quota: 2048M
     instances: 1
     buildpacks:
-      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.8.43/python-buildpack-cflinuxfs4-v1.8.43.zip
+      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.9.10/python-buildpack-cflinuxfs4-v1.9.10.zip
     health-check-type: http
     health-check-http-endpoint: /health
     timeout: 180
@@ -319,7 +319,7 @@ applications:
       LITELLM_PROVIDER: sap
       AICORE_RESOURCE_GROUP: ai-agents-codejam
       RPT1_DEPLOYMENT_URL: <YOUR_RPT1_DEPLOYMENT_URL>
-      BP_PYTHON_VERSION: "3.13.11"
+      BP_PYTHON_VERSION: "3.13.18"
 ```
 
 > ⚠️ **You must replace the placeholder value:**
@@ -349,10 +349,8 @@ applications:
 👉 Create a new file [`/project/Python-LangGraph/starter-project/runtime.txt`](/project/Python-LangGraph/starter-project/runtime.txt):
 
 ```
-python-3.13.x
+python-3.13.18
 ```
-
-> 💡 The `x` is a wildcard — CF picks the latest patch version of Python 3.13.
 
 ---
 

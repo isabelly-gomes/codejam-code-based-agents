@@ -56,6 +56,7 @@ import os
 from a2a.server.agent_execution import AgentExecutor, RequestContext
 from a2a.server.apps.jsonrpc import A2AFastAPIApplication
 from a2a.server.events import EventQueue
+from fastapi.middleware.cors import CORSMiddleware
 from a2a.server.request_handlers import DefaultRequestHandler
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import (
@@ -69,7 +70,6 @@ from a2a.types import (
     AgentCapabilities,
     AgentSkill,
 )
-from fastapi.middleware.cors import CORSMiddleware
 
 from investigator_crew import InvestigatorCrew
 from payload import payload
@@ -260,25 +260,25 @@ Your current `requirements.txt` doesn't include the A2A server libraries. You ne
 
 ```
 # Core CrewAI agent framework with A2A protocol support
-crewai[a2a]
-# A2A SDK with HTTP server support
-a2a-sdk[http-server]
+crewai[a2a]==1.15.47
+# A2A SDK with HTTP server support (crewai[a2a] requires the 0.3.x series)
+a2a-sdk[http-server]==0.3.26
 # LLM interaction with SAP Generative AI Hub
-litellm==1.82.6
+litellm==1.111.1
 # Environment configuration
-python-dotenv
+python-dotenv==1.2.4
 # Data validation
-pydantic
+pydantic==2.12.5
 # HTTP client
-httpx
+httpx==0.28.1
 # HTTP requests
-requests
+requests==2.34.2
 # YAML configuration files
-PyYAML
+PyYAML==6.0.4
 # SAP AI Core SDK for integration with SAP Generative AI Hub
 sap-ai-sdk-base==3.4.0
-sap-ai-sdk-core==3.3.0
-sap-ai-sdk-gen==6.7.0
+sap-ai-sdk-core==3.5.0
+sap-ai-sdk-gen==6.10.0
 ```
 ---
 
@@ -299,7 +299,7 @@ applications:
     disk_quota: 2048M
     instances: 1
     buildpacks:
-      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.8.43/python-buildpack-cflinuxfs4-v1.8.43.zip
+      - https://github.com/cloudfoundry/python-buildpack/releases/download/v1.9.10/python-buildpack-cflinuxfs4-v1.9.10.zip
     health-check-type: http
     health-check-http-endpoint: /health
     timeout: 180
@@ -311,7 +311,7 @@ applications:
       AICORE_RESOURCE_GROUP: ai-agents-codejam
       RPT1_DEPLOYMENT_URL: <YOUR_RPT1_DEPLOYMENT_URL>
       CREWAI_TRACING_ENABLED: "false"
-      BP_PYTHON_VERSION: "3.13.11"
+      BP_PYTHON_VERSION: "3.13.18"
 ```
 
 > ⚠️ **You must replace the placeholder value:**
@@ -342,10 +342,8 @@ CF's Python buildpack reads `runtime.txt` to know which Python version to instal
 👉 Create a new file [`/project/Python/starter-project/runtime.txt`](/project/Python/starter-project/runtime.txt) and add the following line to it:
 
 ```
-python-3.13.x
+python-3.13.18
 ```
-
-> 💡 **Note**: The `x` is a wildcard — CF picks the latest patch version of Python 3.13.
 
 ---
 

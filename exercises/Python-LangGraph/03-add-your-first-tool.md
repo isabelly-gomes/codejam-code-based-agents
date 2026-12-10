@@ -19,7 +19,7 @@ In LangGraph, **tools are plain Python functions** — there is no special decor
 👉 If you haven't installed the SAP AI SDK yet, run:
 
 ```bash
-pip install --require-virtualenv sap-ai-sdk-gen
+pip install --require-virtualenv sap-ai-sdk-gen==6.10.0
 ```
 
 > 💡 This installs the [SAP Cloud SDK for AI (Python) - generative](https://help.sap.com/doc/generative-ai-hub-sdk/CLOUD/en-US/_reference/README_sphynx.html), which provides tools for document grounding, embeddings, retrieval, as well as RPT-1 predictions.
@@ -164,7 +164,7 @@ def appraiser_node(state: AgentState) -> dict:
 
     response = model.invoke([
         SystemMessage(content=system_prompt),
-        HumanMessage(content=f"Here are the RPT-1 predictions for the stolen items. Write a professional appraisal summary:\n\n{rpt1_result}"),
+        HumanMessage(content=f"Here are the RPT-1 predictions for the stolen items. Write a professional appraisal summary including the explainability results of the model:\n\n{rpt1_result}"),
     ])
 
     appraisal_result = response.content
@@ -179,6 +179,15 @@ def appraiser_node(state: AgentState) -> dict:
 > 💡 **How the tool call works:**
 >
 > The node calls `call_rpt1(payload)` directly — no framework magic involved. The predictions come back as a JSON string, which the node passes to the LLM as context. The LLM then writes the appraisal summary. You, not the LLM, decide when the tool is called.
+
+> 💡 **What is RPT-1.6 explainability?**
+>
+> SAP-RPT-1.6 can return explanation data alongside its predictions. When enabled, the response includes:
+>
+> - **`top_column_scores`** — which input columns (e.g. `RARITY_SCORE`, `CONDITION_SCORE`) had the most influence on each prediction, expressed as attention-based importance scores
+> - **`top_relevant_context_rows`** — which rows from your input dataset were most similar to the item being predicted, as zero-based row indices
+>
+> This tells you *why* the model predicted a value, not just *what* it predicted — useful for auditing and explaining decisions to stakeholders.
 
 ---
 
@@ -256,7 +265,7 @@ For more complex scenarios where LLM-driven tool selection is needed, LangGraph 
 
 **Issue**: `ModuleNotFoundError: No module named 'gen_ai_hub'`
 
-- **Solution**: Install the SAP AI SDK: `pip install sap-ai-sdk-gen`
+- **Solution**: Install the SAP AI SDK: `pip install sap-ai-sdk-gen==6.10.0`
 
 **Issue**: `Error calling RPT-1: ...`
 

@@ -50,35 +50,32 @@ https://github.com/SAP-samples/codejam-code-based-agents.git
 
 ## Configure the connection details to Generative AI Hub
 
-👉 Create a new file `.env` in the [/project/Python/starter-project/.env](/project/Python/starter-project/.env) directory (click on the link to create the file, if this instructions are open in the SAP BAS).
+👉 Create a new file `.env` in the [/project/Python/starter-project/.env](/project/Python/starter-project/.env) directory (click on the link to create the file, if these instructions are open in the SAP BAS).
 
-👉 Add the following variables to your `.env` file:
+👉 Add the following keys and values to your `.env` file:
 
-```Python
+```bash
 LITELLM_PROVIDER="sap"
 AICORE_AUTH_URL="https://#####.authentication.eu10.hana.ondemand.com/oauth/token"
 AICORE_CLIENT_ID="sb-e7137a89-ec15-46ff-910e-f97a5f6541f8!b505946|aicore!b540"
 AICORE_CLIENT_SECRET="#####"
 AICORE_RESOURCE_GROUP="ai-agents-codejam"
 AICORE_BASE_URL="https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com"
-RPT1_DEPLOYMENT_URL="https://api.ai.prod.eu-central-1.aws.ml.hana.ondemand.com/v2/inference/deployments/#####/predict"
 ```
 
-👉 You will need to **update these variables**, but keep the given structure. The correct information you can find in the SAP AI Core service key `codejam-genai-sk` in your BTP cockpit.
+👉 You will need to **update values of these keys**, but keep the given structure. You can find the correct values in the SAP AI Core service key `codejam-genai-sk` in your BTP cockpit.
 
 👉 Go back to the Subaccount in the [BTP cockpit](https://emea.cockpit.btp.cloud.sap/cockpit/?idp=a7rg4vxjp.accounts.ondemand.com#/globalaccount/275320f9-4c26-4622-8728-b6f5196075f5/subaccount/a5a420d8-58c6-4820-ab11-90c7145da589?layout=TwoColumnsMidExpanded).
 
-👉 Navigate to `Instances and Subscriptions` and open the SAP AI Core instance's service key `codejam-genai-sk`.
+👉 Navigate to **Instances and Subscriptions** -> **Instances** and find the **SAP AI Core** instance in the list. From **Credentials** column click on **keys** and open a service key `codejam-genai-sk` from the drop down list.
 
 ![Service Binding in the BTP Cockpit](/exercises/data/images/service-binding.png)
 
-👉 Make sure the correct resource group `AICORE_RESOURCE_GROUP` is assigned; you will use `ai-agents-codejam` for this CodeJam.
+👉 Make sure the correct resource group `AICORE_RESOURCE_GROUP` is assigned to `ai-agents-codejam` for this CodeJam.
 
-> ☝️ You will **update the `RPT-1_DEPLOYMENT_URL` in a later exercise**.
+## Create a Python virtual environment and install the LiteLLM and CrewAI dependencies
 
-## Create a Python virtual environment and install the LiteLLM and CrewAI
-
-👉 Start a new Terminal.
+👉 Open a new Terminal panel in SAP BAS.
 
 ![Start terminal](/exercises/data/images/start_terminal.png)
 
@@ -97,60 +94,60 @@ python3 --version
 >     Then use `python3.11` in the commands below.
 > - **Windows**: Install Python 3.11 from the [official Python downloads page](https://www.python.org/downloads/windows/) and make sure **Add python.exe to PATH** is enabled during installation. Then use `python` (or `py -3.11`) in the commands below.
 
-👉 Create a virtual environment using the following command:
+👉 Create a virtual environment using the following command in SAP BAS:
 
 ```bash
-python3 -m venv ~/projects/codejam-code-based-agents/env --upgrade-deps
+python3 -m venv ~/projects/codejam-code-based-agents/.venv --upgrade-deps
 ```
 
-Or use the variant that matches your OS/shell if not in BAS:
+Or use the variant that matches your OS/shell, if not in BAS:
 
 _macOS / Linux_
 
 ```bash
-python3 -m venv ~/projects/codejam-code-based-agents/env --upgrade-deps
+python3 -m venv ~/projects/codejam-code-based-agents/.venv --upgrade-deps
 ```
 
 _Windows (PowerShell)_
 
 ```powershell
-python -m venv .\env --upgrade-deps
+python -m venv .\.venv --upgrade-deps
 ```
 
-👉 Activate the `env` virtual environment like this and make sure it is activated:
+👉 Activate the `.venv` virtual environment like this in SAP BAS, and make sure it is activated:
 
 ```bash
-source ~/projects/codejam-code-based-agents/env/bin/activate
+source ~/projects/codejam-code-based-agents/.venv/bin/activate
 ```
 
-Use the activation command for your environment:
+Or use the activation command for your environment, if not in BAS:
 
 _macOS / Linux_
 
 ```bash
-source ~/projects/codejam-code-based-agents/env/bin/activate
+source ~/projects/codejam-code-based-agents/.venv/bin/activate
 ```
 
 _Windows (PowerShell)_
 
 ```powershell
-.\env\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 ```
 
 _Windows (Command Prompt)_
 
 ```cmd
-.\env\Scripts\activate.bat
+.\.venv\Scripts\activate.bat
 ```
 
-> ℹ️ If PowerShell blocks script execution, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` and then run `./env/Scripts/Activate.ps1` again.
+> ℹ️ If PowerShell blocks script execution, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` and then run `./.venv/Scripts/Activate.ps1` again.
 
 ![venv](/exercises/data/images/venv.png)
 
-👉 Install LiteLLM, CrewAI, and python-dotenv using the following `pip install` commands.
+👉 Install `LiteLLM`, `CrewAI`, and `python-dotenv` Python packages using the following `pip install` command:
 
 ```bash
-pip install --require-virtualenv litellm==1.82.6 crewai python-dotenv
+pip install --require-virtualenv --upgrade litellm==1.111.1 crewai==1.15.47 python-dotenv==1.2.4 "cryptography<51"
 ```
 
 ## Let's start coding

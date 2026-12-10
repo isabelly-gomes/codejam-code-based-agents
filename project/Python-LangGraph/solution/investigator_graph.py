@@ -36,7 +36,7 @@ class AgentState(TypedDict):
 def call_rpt1(payload: dict) -> str:
     """Call the SAP RPT-1 model to predict missing insurance values and item categories."""
     try:
-        response = rpt1_client.predict(body=payload, model_name="sap-rpt-1-large")
+        response = rpt1_client.predict(body=payload, model_name="sap-rpt-1.6")
         if response:
             return json.dumps(response.model_dump(), indent=2)
         else:
@@ -102,7 +102,7 @@ def appraiser_node(state: AgentState) -> dict:
 
         response = model.invoke([
             SystemMessage(content=APPRAISER_AGENT["prompt"]),
-            HumanMessage(content=f"Here are the RPT-1 predictions. Write a professional appraisal summary:\n\n{rpt1_result}"),
+            HumanMessage(content=f"Here are the RPT-1 predictions. Write a professional appraisal summary including the explainability results of the model:\n\n{rpt1_result}"),
         ])
 
         appraisal_result = response.content
@@ -159,21 +159,15 @@ def intelligence_researcher_node(state: AgentState) -> dict:
     print("\n🔍 Intelligence Researcher starting web search...")
 
     try:
-        suspects = [s.strip() for s in state["suspect_names"].split(",")]
-        intelligence_results = []
+        print(f"  Searching public records for: {state['suspect_names']}")
+        query = (
+            f"Background check for suspects {state['suspect_names']}: "
+            f"criminal record, art theft involvement, security technician background, Europe. "
+            f"Also include similar museum art theft incidents with no forced entry, insider job patterns, criminal networks in Europe."
+        )
+        result = call_sonar_pro_search(query)
 
-        for suspect in suspects:
-            print(f"  Searching public records for: {suspect}")
-            query = f"{suspect} criminal record art theft security technician Europe background check"
-            result = call_sonar_pro_search(query)
-            intelligence_results.append(f"Background check for {suspect}:\n{result}")
-
-        print("  Searching for similar art theft incidents...")
-        pattern_query = "museum art theft insider job no forced entry Europe similar incidents criminal network"
-        pattern_result = call_sonar_pro_search(pattern_query)
-        intelligence_results.append(f"Similar Art Theft Patterns:\n{pattern_result}")
-
-        raw_results = "Intelligence Research Complete:\n\n" + "\n\n".join(intelligence_results)
+        raw_results = f"Intelligence Research Complete:\n\n{result}"
 
         response = model.invoke([
             SystemMessage(content=WEB_RESEARCHER_AGENT["prompt"]),
